@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12355b">
+  <meta name="description" content="Prototype Progressive Web App comparing client-side and server-side rendering.">
+  <title>TrailMate PWA Prototype</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.svg">
+  <link rel="icon" href="images/icon-192.svg">
+  <link rel="preload" href="styles/main.css" as="style">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash__panel">
+      <img class="splash__logo" src="images/icon-192.svg" alt="">
+      <p class="splash__eyebrow">Progressive Web App</p>
+      <h1>TrailMate</h1>
+      <p class="splash__copy">Offline-first trail planning with CSR and SSR comparison.</p>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero__content">
+      <p class="eyebrow">Assignment Prototype</p>
+      <h1>TrailMate</h1>
+      <p class="hero__lead">
+        A lightweight PWA that caches essential content, works offline, and contrasts
+        client-side rendering with a server-rendered view.
+      </p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="#dashboard">Open CSR Demo</a>
+        <a class="button button--ghost" href="/ssr">Open SSR Demo</a>
+      </div>
+    </div>
+    <div class="hero__card">
+      <p class="hero__stat-label">Service worker</p>
+      <p class="hero__stat" id="sw-status">Checking support...</p>
+      <p class="hero__stat-label">Connection</p>
+      <p class="hero__stat" id="network-status">Online</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel panel--nav">
+      <h2>CSR Navigation</h2>
+      <nav class="nav-list" aria-label="Client side sections">
+        <a href="#dashboard" data-route="dashboard">Dashboard</a>
+        <a href="#offline" data-route="offline">Offline Mode</a>
+        <a href="#compare" data-route="compare">CSR vs SSR</a>
+      </nav>
+      <section class="panel__note">
+        <h3>Installability</h3>
+        <p>Use the browser install prompt or menu to add the app to your home screen.</p>
+      </section>
+    </aside>
+
+    <section class="panel panel--content">
+      <div class="panel__header">
+        <div>
+          <p class="eyebrow">Dynamic Content</p>
+          <h2 id="view-title">Dashboard</h2>
+        </div>
+        <p class="timestamp" id="render-mode">Rendered on the client</p>
+      </div>
+      <div id="app" class="content-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built for a PWA prototype assignment. Test offline access after the first load.</p>
+  </footer>
+
+  <script src="scripts/app.js" defer></script>
+</body>
+</html>

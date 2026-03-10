@@ -1,0 +1,9 @@
+{
+  "name": "trailmate-pwa-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Assignment prototype for a Progressive Web App with offline support and CSR vs SSR comparison.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
